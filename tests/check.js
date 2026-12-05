@@ -322,7 +322,7 @@ const contractIds = [
   'miniNext', 'miniBar', 'miniProgress', 'bigCover', 'bigTitle', 'bigArtist', 'bigPlay',
   'bigPrev', 'bigNext', 'bigBar', 'miniFill', 'bigFill',
   // 弹窗
-  'settingsModal', 'uploadModal', 'toast',
+  'settingsModal', 'uploadModal', 'cropModal', 'cropStage', 'cropImage', 'cropZoom', 'cropApply', 'toast',
   // 设置表单
   'setName', 'setBrand', 'setBio', 'setAvatarFile', 'setAvatarPreview', 'setBgType', 'setBgImageFile',
   'setBgGradient', 'setBgColor', 'setBgOverlay', 'setAccent', 'setTheme', 'setMusicList',

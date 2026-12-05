@@ -7,10 +7,10 @@
 <title>厨神根的小站</title>
 <meta name="description" content="厨神根的个人小站：项目、音乐与杂谈。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/base.css?v=20261205f">
-<link rel="stylesheet" href="css/layout.css?v=20261205f">
-<link rel="stylesheet" href="css/components.css?v=20261205f">
-<link rel="stylesheet" href="css/responsive.css?v=20261205f">
+<link rel="stylesheet" href="css/base.css?v=20261205g">
+<link rel="stylesheet" href="css/layout.css?v=20261205g">
+<link rel="stylesheet" href="css/components.css?v=20261205g">
+<link rel="stylesheet" href="css/responsive.css?v=20261205g">
 </head>
 <body>
 <div id="bg" aria-hidden="true"><div class="bg-image"></div><div class="bg-gradient"></div><div class="bg-overlay"></div></div>
@@ -167,6 +167,25 @@
 
 <audio id="audio" preload="metadata"></audio>
 
+<!-- 图片裁剪弹窗 -->
+<div class="modal crop-modal" id="cropModal" aria-hidden="true">
+  <div class="modal-card crop-card" role="dialog" aria-modal="true" aria-label="裁剪图片">
+    <div class="modal-head"><h2 id="cropTitle">裁剪头像</h2><button class="modal-close" data-close="cropModal">×</button></div>
+    <div class="modal-body crop-body">
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImage" alt="待裁剪图片" draggable="false">
+        <div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="hint" id="cropHint">拖动图片调整显示范围，滑块缩放。</p>
+      <label class="crop-zoom"><span>缩放</span><input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" data-close="cropModal">取消</button>
+      <button class="btn-primary" id="cropApply">应用裁剪</button>
+    </div>
+  </div>
+</div>
+
 <!-- 设置弹窗 -->
 <div class="modal" id="settingsModal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-label="站点设置">
@@ -318,7 +337,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/store.js?v=20261205f"></script>
-<script src="js/app.js?v=20261205f"></script>
+<script src="js/store.js?v=20261205g"></script>
+<script src="js/app.js?v=20261205g"></script>
 </body>
 </html>

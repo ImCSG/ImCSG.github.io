@@ -1751,3 +1751,44 @@ body.owner #adminBtn {
   color: #fff;
   background: var(--accent, #ff3d7f);
 }
+
+
+/* ---------------- 图片裁剪 ---------------- */
+.crop-modal { z-index: 130; }
+.crop-card { width: min(560px, 100%); }
+.crop-body { display: flex; flex-direction: column; gap: 12px; }
+.crop-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #1d1820;
+  touch-action: none;
+  cursor: grab;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.crop-stage.dragging { cursor: grabbing; }
+.crop-stage img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.crop-grid { position: absolute; inset: 0; pointer-events: none; border: 2px solid rgba(255,255,255,.85); border-radius: 16px; box-shadow: 0 0 0 999px rgba(15,12,16,.28); }
+.crop-grid i { position: absolute; background: rgba(255,255,255,.32); }
+.crop-grid i:nth-child(1) { left: 33.33%; top: 0; bottom: 0; width: 1px; }
+.crop-grid i:nth-child(2) { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+.crop-grid i:nth-child(3) { top: 33.33%; left: 0; right: 0; height: 1px; }
+.crop-grid i:nth-child(4) { top: 66.66%; left: 0; right: 0; height: 1px; }
+.crop-zoom { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted); }
+.crop-zoom input { flex: 1; accent-color: var(--accent); }
+.crop-foot { display: flex; justify-content: flex-end; gap: 10px; }
+@media (max-width: 620px) {
+  .crop-card { width: 100%; }
+  .crop-body { gap: 10px; }
+}

@@ -56,6 +56,7 @@
     'sideMusic', 'neteaseBox', 'neteaseFrame', 'neteaseNote',
     'lyricsBox', 'lyricsList', 'lyricsSource', 'setAutoplay',
     'settingsModal', 'setName', 'setBrand', 'setBio', 'setAvatarFile', 'setAvatarPreview',
+    'cropModal', 'cropImage', 'cropStage', 'cropZoom', 'cropApply', 'cropTitle', 'cropHint',
     'setBgType', 'setBgImageFile', 'setBgGradient', 'setBgColor', 'setBgOverlay',
     'setBgOverlayVal', 'setAccent', 'setTheme', 'setMusicList',
     'addMusicTitle', 'addMusicArtist', 'addMusicUrl', 'addMusicBtn',
@@ -221,6 +222,7 @@
   function closeAllModals() {
     closeModal(els.settingsModal);
     closeModal(els.uploadModal);
+    closeModal(els.cropModal);
   }
 
   function isModalOpen(modal) {
@@ -2328,6 +2330,201 @@
    * 事件绑定与启动
    * ============================================================ */
 
+  /* ============================================================
+   * 图片裁剪：头像 1:1，背景按当前屏幕比例
+   * ============================================================ */
+
+  var CROP = {
+    mode: 'avatar',
+    img: null,
+    natW: 0,
+    natH: 0,
+    baseW: 0,
+    baseH: 0,
+    scale: 1,
+    tx: 0,
+    ty: 0,
+    stageW: 0,
+    stageH: 0,
+    drag: null
+  };
+
+  function cropStageSize() {
+    if (!els.cropStage) return;
+    var mode = CROP.mode;
+    var aspect = mode === 'avatar' ? 1 : clamp(window.innerWidth / Math.max(1, window.innerHeight), 0.72, 1.9);
+    els.cropStage.style.aspectRatio = String(aspect);
+    els.cropStage.style.width = 'min(100%, ' + (aspect * 50) + 'vh)';
+    CROP.stageW = els.cropStage.clientWidth || 1;
+    CROP.stageH = els.cropStage.clientHeight || 1;
+    CROP.baseW = CROP.natW * Math.max(CROP.stageW / CROP.natW, CROP.stageH / CROP.natH);
+    CROP.baseH = CROP.natH * Math.max(CROP.stageW / CROP.natW, CROP.stageH / CROP.natH);
+  }
+
+  function cropClamp() {
+    var dw = CROP.baseW * CROP.scale;
+    var dh = CROP.baseH * CROP.scale;
+    var mx = Math.max(0, (dw - CROP.stageW) / 2);
+    var my = Math.max(0, (dh - CROP.stageH) / 2);
+    CROP.tx = clamp(CROP.tx, -mx, mx);
+    CROP.ty = clamp(CROP.ty, -my, my);
+  }
+
+  function cropPaint() {
+    if (!els.cropImage) return;
+    cropClamp();
+    els.cropImage.style.width = CROP.baseW + 'px';
+    els.cropImage.style.height = CROP.baseH + 'px';
+    els.cropImage.style.transform =
+      'translate(-50%, -50%) translate(' + CROP.tx + 'px, ' + CROP.ty + 'px) scale(' + CROP.scale + ')';
+  }
+
+  function openCropper(mode, dataUrl) {
+    if (!els.cropModal || !els.cropStage || !els.cropImage) return;
+    CROP.mode = mode;
+    CROP.scale = 1;
+    CROP.tx = 0;
+    CROP.ty = 0;
+    CROP.img = null;
+    if (els.cropTitle) els.cropTitle.textContent = mode === 'avatar' ? '裁剪头像' : '裁剪背景';
+    if (els.cropHint) {
+      els.cropHint.textContent = mode === 'avatar'
+        ? '拖动图片调整位置，滑块缩放；圆形头像会取中间正方形。'
+        : '拖动图片调整显示范围，滑块缩放；背景会按当前屏幕比例裁剪。';
+    }
+    if (els.cropZoom) els.cropZoom.value = '1';
+    openModal(els.cropModal);
+    cropStageSize();
+    loadImage(dataUrl).then(function (img) {
+      CROP.img = img;
+      CROP.natW = img.naturalWidth || img.width;
+      CROP.natH = img.naturalHeight || img.height;
+      els.cropImage.src = dataUrl;
+      cropStageSize();
+      cropPaint();
+    }).catch(function () {
+      toast('图片解析失败，请换一张');
+      closeModal(els.cropModal);
+    });
+  }
+
+  function cropPointerDown(event) {
+    if (!CROP.img) return;
+    event.preventDefault();
+    CROP.drag = { x: event.clientX, y: event.clientY, tx: CROP.tx, ty: CROP.ty };
+    if (els.cropStage) {
+      els.cropStage.classList.add('dragging');
+      if (els.cropStage.setPointerCapture) {
+        try { els.cropStage.setPointerCapture(event.pointerId); } catch (err) {}
+      }
+    }
+  }
+
+  function cropPointerMove(event) {
+    if (!CROP.drag) return;
+    event.preventDefault();
+    CROP.tx = CROP.drag.tx + (event.clientX - CROP.drag.x);
+    CROP.ty = CROP.drag.ty + (event.clientY - CROP.drag.y);
+    cropPaint();
+  }
+
+  function cropPointerUp() {
+    CROP.drag = null;
+    if (els.cropStage) els.cropStage.classList.remove('dragging');
+  }
+
+  function cropSetZoom(value) {
+    CROP.scale = clamp(parseFloat(value) || 1, 1, 3);
+    cropPaint();
+  }
+
+  function cropApply() {
+    if (!CROP.img || !CROP.stageW) return;
+    var k = CROP.natW / (CROP.baseW * CROP.scale);
+    var cropW = CROP.stageW * k;
+    var cropH = CROP.stageH * k;
+    var cropX = CROP.natW / 2 - (CROP.stageW / 2) * k - CROP.tx * k;
+    var cropY = CROP.natH / 2 - (CROP.stageH / 2) * k - CROP.ty * k;
+    cropX = clamp(cropX, 0, Math.max(0, CROP.natW - cropW));
+    cropY = clamp(cropY, 0, Math.max(0, CROP.natH - cropH));
+
+    var aspect = CROP.stageW / CROP.stageH;
+    var outW, outH;
+    if (CROP.mode === 'avatar') {
+      outW = 512;
+      outH = 512;
+    } else if (aspect >= 1) {
+      outW = 1600;
+      outH = Math.max(1, Math.round(1600 / aspect));
+    } else {
+      outH = 1600;
+      outW = Math.max(1, Math.round(1600 * aspect));
+    }
+
+    var canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, outW, outH);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(CROP.img, cropX, cropY, cropW, cropH, 0, 0, outW, outH);
+
+    var maxBytes = CROP.mode === 'avatar' ? MAX_AVATAR_BYTES : MAX_BG_BYTES;
+    var quality = 0.9;
+    var output = canvas.toDataURL('image/jpeg', quality);
+    while (dataUrlBytes(output) > maxBytes && quality > 0.5) {
+      quality -= 0.08;
+      output = canvas.toDataURL('image/jpeg', quality);
+    }
+    if (dataUrlBytes(output) > maxBytes) {
+      toast('裁剪结果过大，请缩小选区后重试');
+      return;
+    }
+
+    if (els.setAvatarFile) els.setAvatarFile.value = '';
+    if (els.setBgImageFile) els.setBgImageFile.value = '';
+    if (CROP.mode === 'avatar') {
+      State.avatarData = output;
+      if (els.setAvatarPreview) els.setAvatarPreview.src = output;
+      toast('头像已裁剪，保存后生效');
+    } else {
+      State.bgData = output;
+      if (els.setBgType) els.setBgType.value = 'image';
+      toast('背景已裁剪，保存后生效');
+    }
+    closeModal(els.cropModal);
+  }
+
+  function bindCropEvents() {
+    if (els.cropStage) {
+      els.cropStage.addEventListener('pointerdown', cropPointerDown);
+      els.cropStage.addEventListener('pointermove', cropPointerMove);
+      els.cropStage.addEventListener('pointerup', cropPointerUp);
+      els.cropStage.addEventListener('pointercancel', cropPointerUp);
+      els.cropStage.addEventListener('wheel', function (event) {
+        if (!CROP.img) return;
+        event.preventDefault();
+        var next = clamp(CROP.scale - event.deltaY * 0.0015, 1, 3);
+        CROP.scale = next;
+        if (els.cropZoom) els.cropZoom.value = String(next);
+        cropPaint();
+      }, { passive: false });
+    }
+    if (els.cropZoom) {
+      els.cropZoom.addEventListener('input', function () { cropSetZoom(els.cropZoom.value); });
+    }
+    if (els.cropApply) els.cropApply.addEventListener('click', cropApply);
+    if (els.cropModal) {
+      els.cropModal.addEventListener('click', function (event) {
+        if (event.target === els.cropModal || (event.target.closest && event.target.closest('[data-close="cropModal"]'))) {
+          if (els.setAvatarFile) els.setAvatarFile.value = '';
+          if (els.setBgImageFile) els.setBgImageFile.value = '';
+        }
+      });
+    }
+  }
+
   function bindEvents() {
     if (els.settingsBtn) els.settingsBtn.addEventListener('click', openSettings);
     if (els.uploadBtn) els.uploadBtn.addEventListener('click', function () { openUpload('project'); });
@@ -2367,7 +2564,10 @@
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' || event.key === 'Esc') {
-        if (isModalOpen(els.settingsModal) || isModalOpen(els.uploadModal)) {
+        if (isModalOpen(els.cropModal)) {
+          event.preventDefault();
+          closeModal(els.cropModal);
+        } else if (isModalOpen(els.settingsModal) || isModalOpen(els.uploadModal)) {
           event.preventDefault();
           closeAllModals();
         }
@@ -2429,11 +2629,10 @@
       els.setAvatarFile.addEventListener('change', function () {
         var file = els.setAvatarFile.files && els.setAvatarFile.files[0];
         if (!file) return;
-        fileToDataURL(file, MAX_AVATAR_BYTES).then(function (dataUrl) {
-          if (!dataUrl) return;
-          State.avatarData = dataUrl;
-          if (els.setAvatarPreview) els.setAvatarPreview.src = dataUrl;
-          toast('头像已选择，保存后生效');
+        readFileAsDataURL(file).then(function (dataUrl) {
+          if (dataUrl) openCropper('avatar', dataUrl);
+        }).catch(function () {
+          toast('图片读取失败，请重试');
         });
       });
     }
@@ -2442,11 +2641,10 @@
       els.setBgImageFile.addEventListener('change', function () {
         var file = els.setBgImageFile.files && els.setBgImageFile.files[0];
         if (!file) return;
-        fileToDataURL(file, MAX_BG_BYTES).then(function (dataUrl) {
-          if (!dataUrl) return;
-          State.bgData = dataUrl;
-          if (els.setBgType) els.setBgType.value = 'image';
-          toast('背景图片已选择，保存后生效');
+        readFileAsDataURL(file).then(function (dataUrl) {
+          if (dataUrl) openCropper('background', dataUrl);
+        }).catch(function () {
+          toast('图片读取失败，请重试');
         });
       });
     }
@@ -2495,6 +2693,7 @@
 
     applyOwner();
     bindEvents();
+    bindCropEvents();
     bindAudio();
     renderAll();
     // 浏览器可能在渲染后自动填充搜索框，强制恢复为空/当前搜索词
