@@ -66,7 +66,7 @@
     'ghTestBtn', 'ghStatus', 'settingsSave', 'settingsClose', 'settingsReset', 'ghLogout',
     'loginModal', 'loginToken', 'loginStatus', 'loginSubmit',
     'uploadModal', 'tabProject', 'tabPost', 'uploadProjectPane', 'uploadPostPane',
-    'pTitle', 'pTag', 'pDesc', 'pUrl', 'pIconFile', 'pHighlights',
+    'pTitle', 'pTag', 'pDesc', 'pUrl', 'pIconFile', 'pIconPreview', 'pHighlights',
     'publishProject', 'qTitle', 'qDate', 'qTags', 'qSummary', 'qBody',
     'publishPost', 'publishHint', 'toast'
   ];
@@ -1671,9 +1671,25 @@
     actions.insertBefore(button, actions.firstChild);
   }
 
+  function setIconPreview(value) {
+    var box = els.pIconPreview;
+    if (!box) return;
+    box.textContent = '';
+    box.hidden = !value;
+    if (!value) return;
+    if (isImageValue(value)) {
+      var img = safeImageEl(value, '项目图标');
+      img.loading = 'eager';
+      box.appendChild(img);
+    } else {
+      box.textContent = value;
+    }
+  }
+
   function resetProjectForm() {
     State.editingProjectId = null;
     State.iconData = null;
+    setIconPreview('');
     if (els.pTitle) els.pTitle.value = '';
     if (els.pTag) els.pTag.value = '';
     if (els.pDesc) els.pDesc.value = '';
@@ -1700,6 +1716,7 @@
     }
     State.editingProjectId = String(project.id);
     State.iconData = null;
+    setIconPreview(project.icon || '');
     if (els.pTitle) els.pTitle.value = project.title || '';
     if (els.pTag) els.pTag.value = project.tag || '';
     if (els.pDesc) els.pDesc.value = project.description || '';
@@ -2742,6 +2759,7 @@
         fileToDataURL(file, MAX_IMAGE_BYTES).then(function (dataUrl) {
           if (!dataUrl) return;
           State.iconData = dataUrl;
+          setIconPreview(dataUrl);
           toast('项目图标已选择');
         });
       });
