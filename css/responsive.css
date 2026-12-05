@@ -578,12 +578,17 @@
   }
 
   .brand {
-    gap: 6px;
+    gap: 5px;
   }
 
   .brand-avatar {
-    width: 29px;
-    height: 29px;
+    width: 28px;
+    height: 28px;
+  }
+
+  #brandName {
+    max-width: 4em;
+    font-size: 12px;
   }
 
   .main-nav {
@@ -591,9 +596,15 @@
   }
 
   .main-nav a {
-    padding: 6px 7px;
+    padding: 6px 6px;
     font-size: 12px;
-    gap: 2px;
+    gap: 0;
+  }
+
+  /* 390px 宽时把导航图标藏起来，给右侧三个按钮腾位置 */
+  .main-nav a svg,
+  .main-nav a .nav-ico {
+    display: none;
   }
 
   .topbar-actions {
@@ -601,8 +612,8 @@
   }
 
   .icon-btn {
-    width: 31px;
-    height: 31px;
+    width: 30px;
+    height: 30px;
   }
 
   .icon-btn svg {

@@ -2574,7 +2574,14 @@
     }
 
     if (els.searchInput) {
+      // readonly 防止浏览器把旧的搜索词自动填进来；用户第一次触摸时才解锁
+      var unlockSearch = function () {
+        if (els.searchInput.readOnly) els.searchInput.readOnly = false;
+      };
+      els.searchInput.addEventListener('pointerdown', unlockSearch);
+      els.searchInput.addEventListener('focus', unlockSearch);
       els.searchInput.addEventListener('input', function () {
+        if (els.searchInput.readOnly) return;
         applySearch(els.searchInput.value);
       });
     }
