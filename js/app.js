@@ -34,6 +34,7 @@
     autoplayArmed: false,
     avatarData: null,
     bgData: null,
+    bgMobileData: null,
     iconData: null,
     editingProjectId: null,
     busy: false,
@@ -57,7 +58,7 @@
     'lyricsBox', 'lyricsList', 'lyricsSource', 'setAutoplay',
     'settingsModal', 'setName', 'setBrand', 'setBio', 'setAvatarFile', 'setAvatarPreview',
     'cropModal', 'cropImage', 'cropStage', 'cropZoom', 'cropApply', 'cropTitle', 'cropHint',
-    'setBgType', 'setBgImageFile', 'setBgGradient', 'setBgColor', 'setBgOverlay',
+    'setBgType', 'setBgImageFile', 'setBgMobileFile', 'setBgGradient', 'setBgColor', 'setBgOverlay',
     'setBgOverlayVal', 'setAccent', 'setTheme', 'setMusicList',
     'addMusicTitle', 'addMusicArtist', 'addMusicUrl', 'addMusicBtn',
     'setNeteaseType', 'setNeteaseId',
@@ -325,9 +326,12 @@
     var overlay = typeof conf.overlay === 'number' ? conf.overlay : 0.15;
 
     if (imageEl) {
+      // 手机竖屏优先用手机版背景；没设手机版就沿用桌面版
+      var isMobile = window.matchMedia('(max-width: 860px)').matches;
+      var imageSrc = isMobile && conf.imageMobile ? conf.imageMobile : conf.image;
       imageEl.style.backgroundImage =
-        type === 'image' && conf.image
-          ? 'url("' + String(conf.image).replace(/"/g, '%22') + '")'
+        type === 'image' && imageSrc
+          ? 'url("' + String(imageSrc).replace(/"/g, '%22') + '")'
           : 'none';
     }
     if (gradientEl) {
@@ -1835,9 +1839,11 @@
 
     State.avatarData = null;
     State.bgData = null;
+    State.bgMobileData = null;
     State.iconData = null;
     if (els.setAvatarFile) els.setAvatarFile.value = '';
     if (els.setBgImageFile) els.setBgImageFile.value = '';
+    if (els.setBgMobileFile) els.setBgMobileFile.value = '';
     if (els.pIconFile) els.pIconFile.value = '';
 
     if (els.setName) els.setName.value = profile.name || site.title || '';
@@ -1886,6 +1892,7 @@
       avatar: (els.setAvatarPreview && els.setAvatarPreview.getAttribute('src')) || '',
       bgType: els.setBgType ? els.setBgType.value : 'image',
       bgImage: background.image || '',
+      bgMobile: background.imageMobile || '',
       bgGradient: els.setBgGradient ? els.setBgGradient.value : '',
       bgColor: els.setBgColor ? els.setBgColor.value : '#ece9e4',
       overlay: (els.setBgOverlay && parseFloat(els.setBgOverlay.value)) || 0.15,
@@ -2020,6 +2027,7 @@
       (els.setAvatarPreview && els.setAvatarPreview.getAttribute('src')) ||
       (Store.site.profile && Store.site.profile.avatar) || '';
     var backgroundImage = State.bgData || existingBackground.image || DEFAULT_BG_IMAGE;
+    var backgroundMobile = State.bgMobileData || existingBackground.imageMobile || '';
     var bgType = els.setBgType ? els.setBgType.value : 'image';
     var bgGradient = els.setBgGradient ? els.setBgGradient.value.trim() : (existingBackground.gradient || '');
     var bgColor = (els.setBgColor && els.setBgColor.value.trim()) || existingBackground.color || '#ece9e4';
@@ -2061,6 +2069,7 @@
 
       var avatarChanged = !!State.avatarData || changed('avatar', avatar);
       var bgChanged = !!State.bgData || changed('bgImage', backgroundImage);
+      var bgMobileChanged = !!State.bgMobileData || changed('bgMobile', backgroundMobile);
       if (avatarChanged) {
         var nextAvatar = avatar;
         if (/^data:image\//i.test(nextAvatar)) nextAvatar = await uploadImage(nextAvatar, 'avatar');
@@ -2070,6 +2079,11 @@
         var nextBg = backgroundImage;
         if (/^data:image\//i.test(nextBg)) nextBg = await uploadImage(nextBg, 'background');
         next.background.image = nextBg;
+      }
+      if (bgMobileChanged) {
+        var nextBgMobile = backgroundMobile;
+        if (/^data:image\//i.test(nextBgMobile)) nextBgMobile = await uploadImage(nextBgMobile, 'background-mobile');
+        next.background.imageMobile = nextBgMobile;
       }
       if (changed('bgType', bgType) || changed('bgGradient', bgGradient) ||
           changed('bgColor', bgColor) || changed('overlay', overlayValue)) {
@@ -2336,6 +2350,7 @@
 
   var CROP = {
     mode: 'avatar',
+    device: 'desktop',
     img: null,
     natW: 0,
     natH: 0,
@@ -2352,7 +2367,8 @@
   function cropStageSize() {
     if (!els.cropStage) return;
     var mode = CROP.mode;
-    var aspect = mode === 'avatar' ? 1 : clamp(window.innerWidth / Math.max(1, window.innerHeight), 0.72, 1.9);
+    // 头像 1:1；桌面背景固定 16:9，手机背景固定 9:16，避免裁出来的图在另一头变形
+    var aspect = mode === 'avatar' ? 1 : (CROP.device === 'mobile' ? 9 / 16 : 16 / 9);
     els.cropStage.style.aspectRatio = String(aspect);
     els.cropStage.style.width = 'min(100%, ' + (aspect * 50) + 'vh)';
     CROP.stageW = els.cropStage.clientWidth || 1;
@@ -2379,18 +2395,23 @@
       'translate(-50%, -50%) translate(' + CROP.tx + 'px, ' + CROP.ty + 'px) scale(' + CROP.scale + ')';
   }
 
-  function openCropper(mode, dataUrl) {
+  function openCropper(mode, dataUrl, device) {
     if (!els.cropModal || !els.cropStage || !els.cropImage) return;
     CROP.mode = mode;
+    CROP.device = device === 'mobile' ? 'mobile' : 'desktop';
     CROP.scale = 1;
     CROP.tx = 0;
     CROP.ty = 0;
     CROP.img = null;
-    if (els.cropTitle) els.cropTitle.textContent = mode === 'avatar' ? '裁剪头像' : '裁剪背景';
+    if (els.cropTitle) {
+      els.cropTitle.textContent = mode === 'avatar'
+        ? '裁剪头像'
+        : (CROP.device === 'mobile' ? '裁剪手机背景（9:16）' : '裁剪桌面背景（16:9）');
+    }
     if (els.cropHint) {
       els.cropHint.textContent = mode === 'avatar'
         ? '拖动图片调整位置，滑块缩放；圆形头像会取中间正方形。'
-        : '拖动图片调整显示范围，滑块缩放；背景会按当前屏幕比例裁剪。';
+        : '拖动图片调整位置，滑块缩放；' + (CROP.device === 'mobile' ? '输出 1080×1920 竖图。' : '输出 1920×1080 横图。');
     }
     if (els.cropZoom) els.cropZoom.value = '1';
     openModal(els.cropModal);
@@ -2448,17 +2469,16 @@
     cropX = clamp(cropX, 0, Math.max(0, CROP.natW - cropW));
     cropY = clamp(cropY, 0, Math.max(0, CROP.natH - cropH));
 
-    var aspect = CROP.stageW / CROP.stageH;
     var outW, outH;
     if (CROP.mode === 'avatar') {
       outW = 512;
       outH = 512;
-    } else if (aspect >= 1) {
-      outW = 1600;
-      outH = Math.max(1, Math.round(1600 / aspect));
+    } else if (CROP.device === 'mobile') {
+      outW = 1080;
+      outH = 1920;
     } else {
-      outH = 1600;
-      outW = Math.max(1, Math.round(1600 * aspect));
+      outW = 1920;
+      outH = 1080;
     }
 
     var canvas = document.createElement('canvas');
@@ -2484,14 +2504,19 @@
 
     if (els.setAvatarFile) els.setAvatarFile.value = '';
     if (els.setBgImageFile) els.setBgImageFile.value = '';
+    if (els.setBgMobileFile) els.setBgMobileFile.value = '';
     if (CROP.mode === 'avatar') {
       State.avatarData = output;
       if (els.setAvatarPreview) els.setAvatarPreview.src = output;
       toast('头像已裁剪，保存后生效');
+    } else if (CROP.device === 'mobile') {
+      State.bgMobileData = output;
+      if (els.setBgType) els.setBgType.value = 'image';
+      toast('手机背景已裁剪，保存后生效');
     } else {
       State.bgData = output;
       if (els.setBgType) els.setBgType.value = 'image';
-      toast('背景已裁剪，保存后生效');
+      toast('桌面背景已裁剪，保存后生效');
     }
     closeModal(els.cropModal);
   }
@@ -2520,12 +2545,19 @@
         if (event.target === els.cropModal || (event.target.closest && event.target.closest('[data-close="cropModal"]'))) {
           if (els.setAvatarFile) els.setAvatarFile.value = '';
           if (els.setBgImageFile) els.setBgImageFile.value = '';
+          if (els.setBgMobileFile) els.setBgMobileFile.value = '';
         }
       });
     }
   }
 
   function bindEvents() {
+    // 手机/桌面切换时重新选背景图
+    var bgMq = window.matchMedia('(max-width: 860px)');
+    var onBgMq = function () { applyBackground(); };
+    if (bgMq.addEventListener) bgMq.addEventListener('change', onBgMq);
+    else if (bgMq.addListener) bgMq.addListener(onBgMq);
+
     if (els.settingsBtn) els.settingsBtn.addEventListener('click', openSettings);
     if (els.uploadBtn) els.uploadBtn.addEventListener('click', function () { openUpload('project'); });
     if (els.newTalkBtn) els.newTalkBtn.addEventListener('click', function () { openUpload('post'); });
@@ -2642,7 +2674,19 @@
         var file = els.setBgImageFile.files && els.setBgImageFile.files[0];
         if (!file) return;
         readFileAsDataURL(file).then(function (dataUrl) {
-          if (dataUrl) openCropper('background', dataUrl);
+          if (dataUrl) openCropper('background', dataUrl, 'desktop');
+        }).catch(function () {
+          toast('图片读取失败，请重试');
+        });
+      });
+    }
+
+    if (els.setBgMobileFile) {
+      els.setBgMobileFile.addEventListener('change', function () {
+        var file = els.setBgMobileFile.files && els.setBgMobileFile.files[0];
+        if (!file) return;
+        readFileAsDataURL(file).then(function (dataUrl) {
+          if (dataUrl) openCropper('background', dataUrl, 'mobile');
         }).catch(function () {
           toast('图片读取失败，请重试');
         });

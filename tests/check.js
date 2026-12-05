@@ -324,7 +324,7 @@ const contractIds = [
   // 弹窗
   'settingsModal', 'uploadModal', 'cropModal', 'cropStage', 'cropImage', 'cropZoom', 'cropApply', 'toast',
   // 设置表单
-  'setName', 'setBrand', 'setBio', 'setAvatarFile', 'setAvatarPreview', 'setBgType', 'setBgImageFile',
+  'setName', 'setBrand', 'setBio', 'setAvatarFile', 'setAvatarPreview', 'setBgType', 'setBgImageFile', 'setBgMobileFile',
   'setBgGradient', 'setBgColor', 'setBgOverlay', 'setAccent', 'setTheme', 'setMusicList',
   'addMusicTitle', 'addMusicArtist', 'addMusicUrl', 'addMusicBtn', 'setNeteaseType',
   'setNeteaseId', 'setGhToken',

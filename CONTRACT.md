@@ -21,7 +21,7 @@
 按钮：`#settingsBtn` `#uploadBtn` `#themeBtn` `#editProjectsBtn` `#githubMore` `#searchInput`
 播放器 ID：`#audio` `#miniPlayer` `#miniCover` `#miniTitle` `#miniArtist` `#miniPlay` `#miniPrev` `#miniNext` `#miniBar` `#miniProgress`，大播放器 `#bigCover` `#bigTitle` `#bigArtist` `#bigPlay` `#bigPrev` `#bigNext` `#bigBar`，进度条 `#miniFill` `#bigFill`
 弹窗：`#settingsModal` `#uploadModal` `#cropModal`（`.modal` → 加 `.open` 显示；裁剪弹窗含 `#cropStage` `#cropImage` `#cropZoom` `#cropApply`），`#toast`
-设置表单 ID：`#setName` `#setBrand` `#setBio` `#setAvatarFile` `#setAvatarPreview` `#setBgType` `#setBgImageFile` `#setBgGradient` `#setBgColor` `#setBgOverlay` `#setAccent` `#setTheme` `#setMusicList` `#addMusicTitle` `#addMusicArtist` `#addMusicUrl` `#addMusicBtn` `#setNeteaseType` `#setNeteaseId` `#setGhToken` `#setGhOwner` `#setGhRepo` `#setGhBranch` `#ghTestBtn` `#ghStatus` `#ghLogout` `#settingsSave` `#settingsClose` `#settingsReset`
+设置表单 ID：`#setName` `#setBrand` `#setBio` `#setAvatarFile` `#setAvatarPreview` `#setBgType` `#setBgImageFile` `#setBgMobileFile` `#setBgGradient` `#setBgColor` `#setBgOverlay` `#setAccent` `#setTheme` `#setMusicList` `#addMusicTitle` `#addMusicArtist` `#addMusicUrl` `#addMusicBtn` `#setNeteaseType` `#setNeteaseId` `#setGhToken` `#setGhOwner` `#setGhRepo` `#setGhBranch` `#ghTestBtn` `#ghStatus` `#ghLogout` `#settingsSave` `#settingsClose` `#settingsReset`
 - 管理员登录：`#adminBtn` `#loginModal` `#loginToken` `#loginStatus` `#loginSubmit`；`body.owner` 时才显示设置/上传/编辑入口。
 上传表单 ID：`#tabProject` `#tabPost` `#uploadProjectPane` `#uploadPostPane` `#pTitle` `#pTag` `#pDesc` `#pUrl` `#pIconFile` `#pHighlights` `#publishProject` `#qTitle` `#qDate` `#qTags` `#qSummary` `#qBody` `#publishPost` `#publishHint`
 
@@ -62,7 +62,7 @@
 {
   "site": {"title":"厨神根","description":"...","accent":"#ff3d7f","theme":"light","github":"https://github.com/bilibilicsg","footer":"© 2026 厨神根"},
   "profile": {"name":"厨神根","avatar":"assets/avatar.png","bio":"...","socials":[{"label":"GitHub","icon":"github","url":"..."}]},
-  "background": {"type":"image","image":"assets/bg.svg","gradient":"...","color":"#ece9e4","overlay":0.15,"blur":0},
+  "background": {"type":"image","image":"assets/bg.svg","imageMobile":"assets/bg-mobile.jpg","gradient":"...","color":"#ece9e4","overlay":0.15,"blur":0},
   "music": {"autoplay":false,"volume":0.6,"netease":{"type":"","id":""},"playlist":[{"title":"..","artist":"..","src":"assets/music/ambient.wav","cover":""}]},
   "stats": {"visits":19415,"visitors":5954},
   "categories": [{"name":"项目","count":7}],
