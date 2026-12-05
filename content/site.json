@@ -6,7 +6,7 @@
     "theme": "light",
     "github": "https://github.com/bilibilicsg",
     "footer": "© 2026 厨神根",
-    "brand": "厨神根"
+    "brand": "厨神根の个人页"
   },
   "profile": {
     "name": "厨神根",
@@ -27,7 +27,7 @@
   },
   "background": {
     "type": "image",
-    "image": "assets/uploads/background-1796455789095.jpg",
+    "image": "assets/uploads/background-1796455721288.jpg",
     "gradient": "linear-gradient(135deg, #f6e7ea 0%, #ece9e4 45%, #e3e8f0 100%)",
     "color": "#ece9e4",
     "overlay": 0.15,
