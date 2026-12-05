@@ -566,7 +566,7 @@
 
 /* ---------------- ≤400：390px 宽重点保障 ---------------- */
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .topbar {
     padding-left: 8px;
     padding-right: 8px;
