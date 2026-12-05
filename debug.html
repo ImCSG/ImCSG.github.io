@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<body style="font:14px monospace;padding:12px;white-space:pre-wrap">loading...
-<script>
-var out=[];
-function t(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.text().then(function(x){out.push(u+' -> '+r.status+' '+x.slice(0,60).replace(/\n/g,' '));});}).catch(function(e){out.push(u+' -> ERR '+e.message);});}
-t('content/site.json?v='+Date.now()).then(function(){return t('content/site.json');}).then(function(){return t('content/projects.json?v='+Date.now());}).then(function(){document.body.textContent=out.join('\n');});
-</script>

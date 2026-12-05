@@ -1820,6 +1820,29 @@
     return { base64: match[2], ext: ext };
   }
 
+  function shrinkImage(dataUrl, max, type, quality) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width;
+        var h = img.height;
+        var scale = Math.min(1, max / Math.max(w, h || 1));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var ctx = canvas.getContext('2d');
+        if (ctx) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        try {
+          resolve(canvas.toDataURL(type || 'image/webp', quality || 0.85));
+        } catch (err) {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = function () { resolve(dataUrl); };
+      img.src = dataUrl;
+    });
+  }
+
   async function uploadImage(dataUrl, prefix) {
     var parts = dataUrlParts(dataUrl);
     if (!parts) throw new Error('图片格式无法上传，请重新选择');
@@ -2158,7 +2181,19 @@
       url: url,
       highlights: splitList(els.pHighlights ? els.pHighlights.value : '')
     };
-    if (State.iconData) projectData.icon = State.iconData;
+    if (State.iconData) {
+      // 图标不要再塞进 projects.json（一张图能把 JSON 撑到 2MB）
+      if (/^data:image\//.test(State.iconData) && Store.getGitHub().token) {
+        try {
+          var shrunk = await shrinkImage(State.iconData, 256, 'image/webp', 0.82);
+          projectData.icon = await uploadImage(shrunk, 'project');
+        } catch (err) {
+          projectData.icon = State.iconData;
+        }
+      } else {
+        projectData.icon = State.iconData;
+      }
+    }
 
     State.busy = true;
     if (els.publishProject) els.publishProject.disabled = true;
