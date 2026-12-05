@@ -30,7 +30,7 @@
     "image": "assets/uploads/background-1796457920357.jpg",
     "gradient": "linear-gradient(135deg, #f6e7ea 0%, #ece9e4 45%, #e3e8f0 100%)",
     "color": "#ece9e4",
-    "overlay": 0.15,
+    "overlay": 0.05,
     "blur": 0,
     "imageMobile": "assets/uploads/background-mobile-1796457924349.jpg"
   },
