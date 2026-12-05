@@ -2497,6 +2497,11 @@
     bindEvents();
     bindAudio();
     renderAll();
+    // 浏览器可能在渲染后自动填充搜索框，强制恢复为空/当前搜索词
+    if (els.searchInput) {
+      els.searchInput.value = State.search;
+      setTimeout(function () { if (els.searchInput) els.searchInput.value = State.search; }, 350);
+    }
 
     if (!window.location.hash) {
       try {
