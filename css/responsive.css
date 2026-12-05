@@ -185,7 +185,9 @@
   }
 
   #brandName {
-    display: none;
+    display: block;
+    max-width: 4.2em;
+    font-size: 13px;
   }
 
   .topbar-inner {
