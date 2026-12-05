@@ -55,19 +55,5 @@
       "Cloudflare",
       "多存储后端"
     ]
-  },
-  {
-    "id": "openlist",
-    "title": "OpenList",
-    "tag": "自托管 · 工具",
-    "description": "一个支持多存储的文件列表程序，把网盘挂成一个网页目录。",
-    "url": "https://github.com/OpenListTeam/OpenList",
-    "repo": "https://github.com/OpenListTeam/OpenList",
-    "icon": "📂",
-    "highlights": [
-      "多存储",
-      "WebDAV",
-      "Docker 部署"
-    ]
   }
 ]
