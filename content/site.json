@@ -5,11 +5,12 @@
     "accent": "#ff3d7f",
     "theme": "light",
     "github": "https://github.com/bilibilicsg",
-    "footer": "© 2026 厨神根"
+    "footer": "© 2026 厨神根",
+    "brand": "厨神根"
   },
   "profile": {
     "name": "厨神根",
-    "avatar": "assets/uploads/avatar-1796452690915.jpg",
+    "avatar": "assets/uploads/avatar-1796452690915-256.jpg",
     "bio": "一个无聊的人",
     "socials": [
       {
@@ -45,7 +46,7 @@
     ],
     "netease": {
       "type": "playlist",
-      "id": "18671505484"
+      "id": "163"
     }
   },
   "stats": {

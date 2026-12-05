@@ -55,7 +55,7 @@
     'miniPrev', 'miniPlay', 'miniNext', 'miniProgress', 'audio',
     'sideMusic', 'neteaseBox', 'neteaseFrame', 'neteaseNote',
     'lyricsBox', 'lyricsList', 'lyricsSource', 'setAutoplay',
-    'settingsModal', 'setName', 'setBio', 'setAvatarFile', 'setAvatarPreview',
+    'settingsModal', 'setName', 'setBrand', 'setBio', 'setAvatarFile', 'setAvatarPreview',
     'setBgType', 'setBgImageFile', 'setBgGradient', 'setBgColor', 'setBgOverlay',
     'setBgOverlayVal', 'setAccent', 'setTheme', 'setMusicList',
     'addMusicTitle', 'addMusicArtist', 'addMusicUrl', 'addMusicBtn',
@@ -621,8 +621,9 @@
     var site = (Store.site && Store.site.site) || {};
     var profile = (Store.site && Store.site.profile) || {};
     var name = profile.name || site.title || '厨神根';
+    var brand = site.brand || name;
 
-    if (els.brandName) els.brandName.textContent = name;
+    if (els.brandName) els.brandName.textContent = brand;
     if (els.profileName) els.profileName.textContent = name;
     if (els.profileBio) els.profileBio.textContent = profile.bio || site.description || '';
     setAvatar(els.brandAvatar, profile.avatar || 'assets/avatar.png');
@@ -1838,6 +1839,7 @@
     if (els.pIconFile) els.pIconFile.value = '';
 
     if (els.setName) els.setName.value = profile.name || site.title || '';
+    if (els.setBrand) els.setBrand.value = site.brand || '';
     if (els.setBio) els.setBio.value = profile.bio || '';
     if (els.setAvatarPreview) els.setAvatarPreview.src = profile.avatar || 'assets/avatar.png';
     if (els.setBgType) els.setBgType.value = background.type || 'image';
@@ -1877,6 +1879,7 @@
     // 记录打开设置时的初值：保存时只提交真正改过的字段，避免旧标签页用默认值覆盖线上
     State.settingsInit = {
       name: els.setName ? els.setName.value : '',
+      brand: els.setBrand ? els.setBrand.value : '',
       bio: els.setBio ? els.setBio.value : '',
       avatar: (els.setAvatarPreview && els.setAvatarPreview.getAttribute('src')) || '',
       bgType: els.setBgType ? els.setBgType.value : 'image',
@@ -1994,6 +1997,7 @@
     }
 
     var bio = els.setBio ? els.setBio.value.trim() : '';
+    var brand = els.setBrand ? els.setBrand.value.trim() : '';
     var overlayValue = els.setBgOverlay ? parseFloat(els.setBgOverlay.value) : 0.15;
     if (!isFinite(overlayValue)) overlayValue = 0.15;
     overlayValue = clamp(overlayValue, 0, 1);
@@ -2051,6 +2055,7 @@
         next.profile.name = name;
       }
       if (changed('bio', bio)) next.profile.bio = bio;
+      if (changed('brand', brand)) next.site.brand = brand || name;
 
       var avatarChanged = !!State.avatarData || changed('avatar', avatar);
       var bgChanged = !!State.bgData || changed('bgImage', backgroundImage);

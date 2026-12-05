@@ -31,6 +31,7 @@
   var DEFAULT_SITE = {
     site: {
       title: '厨神根',
+      brand: '厨神根',
       description: '写代码，也写漫画 App。',
       accent: '#ff3d7f',
       theme: 'light',

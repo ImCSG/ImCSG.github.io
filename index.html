@@ -7,10 +7,10 @@
 <title>厨神根的小站</title>
 <meta name="description" content="厨神根的个人小站：项目、音乐与杂谈。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/base.css?v=20261205b">
-<link rel="stylesheet" href="css/layout.css?v=20261205b">
-<link rel="stylesheet" href="css/components.css?v=20261205b">
-<link rel="stylesheet" href="css/responsive.css?v=20261205b">
+<link rel="stylesheet" href="css/base.css?v=20261205c">
+<link rel="stylesheet" href="css/layout.css?v=20261205c">
+<link rel="stylesheet" href="css/components.css?v=20261205c">
+<link rel="stylesheet" href="css/responsive.css?v=20261205c">
 </head>
 <body>
 <div id="bg" aria-hidden="true"><div class="bg-image"></div><div class="bg-gradient"></div><div class="bg-overlay"></div></div>
@@ -18,7 +18,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#/projects">
-      <span class="brand-avatar"><img id="brandAvatar" src="assets/avatar.png" alt=""></span>
+      <span class="brand-avatar"><img id="brandAvatar" src="assets/avatar.png" alt="" width="30" height="30" loading="eager" fetchpriority="high" decoding="async"></span>
       <span id="brandName">厨神根</span>
     </a>
     <nav class="main-nav" aria-label="主导航">
@@ -46,7 +46,7 @@
 <div class="layout">
   <aside class="sidebar">
     <section class="profile-card glass">
-      <div class="avatar-ring"><img id="profileAvatar" src="assets/avatar.png" alt="头像"></div>
+      <div class="avatar-ring"><img id="profileAvatar" src="assets/avatar.png" alt="头像" loading="eager" fetchpriority="high" decoding="async"></div>
       <h1 class="profile-name" id="profileName">厨神根</h1>
       <p class="profile-bio" id="profileBio">写代码，也写漫画 App。</p>
       <div class="socials" id="socials"></div>
@@ -176,6 +176,7 @@
         <h3>个人信息</h3>
         <div class="form-row two">
           <label class="field"><span>昵称</span><input id="setName" type="text" placeholder="厨神根"></label>
+          <label class="field"><span>顶栏名称</span><input id="setBrand" type="text" placeholder="留空则跟随昵称"></label>
           <label class="field"><span>头像</span><input id="setAvatarFile" type="file" accept="image/*"></label>
         </div>
         <div class="avatar-preview"><img id="setAvatarPreview" src="assets/avatar.png" alt="头像预览"></div>
@@ -317,7 +318,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/store.js?v=20261205b"></script>
-<script src="js/app.js?v=20261205b"></script>
+<script src="js/store.js?v=20261205c"></script>
+<script src="js/app.js?v=20261205c"></script>
 </body>
 </html>
