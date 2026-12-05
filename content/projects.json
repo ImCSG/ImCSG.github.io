@@ -27,19 +27,5 @@
       "Android 原生",
       "轻量无广告"
     ]
-  },
-  {
-    "id": "imgbed",
-    "title": "ImgBed",
-    "tag": "工具 · 图床",
-    "description": "基于 Cloudflare 的自托管图床，拖拽上传，支持多种存储后端。",
-    "url": "https://github.com/MarSeventh/CloudFlare-ImgBed",
-    "repo": "https://github.com/MarSeventh/CloudFlare-ImgBed",
-    "icon": "🖼️",
-    "highlights": [
-      "自托管",
-      "Cloudflare",
-      "多存储后端"
-    ]
   }
 ]
