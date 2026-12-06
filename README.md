@@ -85,3 +85,12 @@ node tests/check.js
 ```
 
 校验三份 JSON 的必填字段、ID 唯一性与日期格式，`index.html` 引用的 CSS/JS 是否存在，以及契约要求的 DOM ID 是否齐全。全部通过时退出码为 0。
+
+## 访问统计
+
+左栏「访问量 / 访客数」接的是 [不蒜子](https://busuanzi.ibruce.info/)，免费、免注册、按站点域名统计：
+
+- 访客数 = site_uv，访问量 = site_pv（全站累计，不是单页）
+- 数据从接入当天开始，之前测试期写死的 19415/5954 已废弃不再显示
+- 脚本被拦截或离线时显示「—」，不会假装有数据
+- 如需换成自建统计，改 index.html 里的 busuanzi 脚本与 `renderStats()` 内的两个 id 即可

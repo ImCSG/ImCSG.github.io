@@ -648,25 +648,40 @@
   }
 
   function renderStats() {
-    var stats = (Store.site && Store.site.stats) || {};
     if (!els.stats) return;
-    els.stats.innerHTML = '';
-    [
-      { label: '访问量', value: stats.visits },
-      { label: '访客数', value: stats.visitors }
-    ].forEach(function (item) {
-      var box = document.createElement('div');
-      box.className = 'stat';
-      var num = document.createElement('b');
-      num.className = 'stat-num';
-      num.textContent = item.value == null ? '0' : String(item.value);
-      var label = document.createElement('span');
-      label.className = 'stat-label';
-      label.textContent = item.label;
-      box.appendChild(num);
-      box.appendChild(label);
-      els.stats.appendChild(box);
-    });
+    // 访问量/访客数由不蒜子（busuanzi）实时提供：脚本按 id 回填，
+    // 所以这里只建一次骨架，重渲染时不能覆盖已填好的数字。
+    if (els.stats.dataset.ready !== '1') {
+      els.stats.innerHTML = '';
+      [
+        { label: '访问量', id: 'busuanzi_value_site_pv' },
+        { label: '访客数', id: 'busuanzi_value_site_uv' }
+      ].forEach(function (item) {
+        var box = document.createElement('div');
+        box.className = 'stat';
+        var num = document.createElement('b');
+        num.className = 'stat-num';
+        num.id = item.id;
+        num.textContent = '—';
+        var label = document.createElement('span');
+        label.className = 'stat-label';
+        label.textContent = item.label;
+        box.appendChild(num);
+        box.appendChild(label);
+        els.stats.appendChild(box);
+      });
+      els.stats.dataset.ready = '1';
+      // 脚本被拦截或网络不通时，别一直显示占位符
+      setTimeout(function () {
+        ['busuanzi_value_site_pv', 'busuanzi_value_site_uv'].forEach(function (id) {
+          var node = document.getElementById(id);
+          if (node && !/^\d+$/.test(node.textContent.trim())) {
+            node.textContent = '—';
+            node.title = '统计服务未加载';
+          }
+        });
+      }, 6000);
+    }
   }
 
   function computedCategories() {
