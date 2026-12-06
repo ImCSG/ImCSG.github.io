@@ -651,6 +651,12 @@
     if (!els.stats) return;
     // 访问量/访客数由不蒜子（busuanzi）实时提供：脚本按 id 回填，
     // 所以这里只建一次骨架，重渲染时不能覆盖已填好的数字。
+    if (els.stats.dataset.ready === '1') return;
+    // HTML 里已有带 busuanzi id 的占位节点时直接用，避免重建把已回填的数字清掉
+    if (document.getElementById('busuanzi_value_site_pv') && document.getElementById('busuanzi_value_site_uv')) {
+      els.stats.dataset.ready = '1';
+      return;
+    }
     if (els.stats.dataset.ready !== '1') {
       els.stats.innerHTML = '';
       [
@@ -671,6 +677,9 @@
         els.stats.appendChild(box);
       });
       els.stats.dataset.ready = '1';
+    }
+    if (!els.stats.dataset.fallback) {
+      els.stats.dataset.fallback = '1';
       // 脚本被拦截或网络不通时，别一直显示占位符
       setTimeout(function () {
         ['busuanzi_value_site_pv', 'busuanzi_value_site_uv'].forEach(function (id) {
