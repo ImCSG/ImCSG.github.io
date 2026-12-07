@@ -441,6 +441,17 @@
   box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
+.project-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-links .project-link {
+  margin-top: 0;
+}
+
 .project-edit {
   position: absolute;
   right: 12px;

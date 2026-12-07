@@ -35,7 +35,9 @@
     <span class="pill">标签</span>
   </div>
   <p class="project-desc">描述</p>
-  <a class="project-link" href="..." target="_blank" rel="noopener">↗ Website</a>
+  <div class="project-links">
+    <a class="project-link" href="..." target="_blank" rel="noopener">↗ Website</a>
+  </div>
   <button class="project-edit" data-id="...">编辑</button>
 </article>
 ```
@@ -70,6 +72,8 @@
 }
 ```
 `content/projects.json`: `[{"id","title","tag","description","url","repo","icon","highlights":[]}]`
+- 链接渲染规则：`url` 以 `.apk` 结尾时按钮文案为「⬇ 下载 APK」，其余为「↗ Website」；`repo` 与 `url` 不同时额外渲染「↗ 仓库」。所有链接包在 `.project-links` 里。
+- 安装包**不进本站仓库**（单包 50MB+，会永久撑大仓库）：`url` 直接写 GitHub Release 资产地址，如 `https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.apk`。
 `content/posts.json`: `[{"id","title","date":"YYYY-MM-DD","summary","tags":[],"body":"markdown"}]`
 
 ## Store API（js/store.js，挂 window.Store，全部 async 或同步返回值）

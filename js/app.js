@@ -852,17 +852,31 @@
     desc.textContent = project.description || '';
     card.appendChild(desc);
 
-    if (project.url) {
-      var href = normalizeUrl(project.url);
-      if (href) {
+    var links = [];
+    var urlHref = project.url ? normalizeUrl(project.url) : '';
+    if (urlHref) {
+      links.push({
+        href: urlHref,
+        text: /\.apk(\?|#|$)/i.test(urlHref) ? '⬇ 下载 APK' : '↗ Website'
+      });
+    }
+    var repoHref = project.repo && project.repo !== project.url ? normalizeUrl(project.repo) : '';
+    if (repoHref) {
+      links.push({ href: repoHref, text: '↗ 仓库' });
+    }
+    if (links.length) {
+      var linkBar = document.createElement('div');
+      linkBar.className = 'project-links';
+      links.forEach(function (item) {
         var link = document.createElement('a');
         link.className = 'project-link';
-        link.href = href;
+        link.href = item.href;
         link.target = '_blank';
         link.rel = 'noopener';
-        link.textContent = '↗ Website';
-        card.appendChild(link);
-      }
+        link.textContent = item.text;
+        linkBar.appendChild(link);
+      });
+      card.appendChild(linkBar);
     }
 
     var edit = document.createElement('button');

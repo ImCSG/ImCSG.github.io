@@ -1,10 +1,27 @@
 [
   {
+    "id": "manku-reader-0-9-0",
+    "title": "漫库阅读器 0.9.0：把「读本地漫画」单独拆出来",
+    "date": "2026-12-07",
+    "summary": "阅读器版独立发布并开源：导入 zip / cbz / 文件夹就能看，翻页和条漫都支持，不内置任何源。",
+    "tags": [
+      "漫库",
+      "Flutter",
+      "发布",
+      "Android"
+    ],
+    "body": "## 漫库阅读器是什么\n\n漫库有两个版本，之前一直混在一起。这次把阅读部分单独拆了出来：**漫库阅读器**只做一件事——读你自己下载到手机里的漫画。\n\n它不内置任何漫画源，也不联网抓内容。装上去、导入、看。\n\n## 支持的导入方式\n\n- **zip / cbz**：一个压缩包当一部漫画，包内按文件名排序就是页码；如果包里还有子目录，子目录会被当成不同的章节。\n- **整个文件夹**：选一个文件夹当一部漫画，里面的图片按名字排序。\n- **多层文件夹**：子文件夹 = 章节，适合已经按「第 01 话 / 第 02 话」整理好的库。\n\n## 0.9.0 里做了什么\n\n- 流式读压缩包：`InputFileStream` + `ZipDecoder().decodeBuffer`，几百兆的 cbz 不会一次性读进内存把 App 撑爆；\n- 翻页和条漫两种模式都通用于本地内容；\n- 缩略图按显示宽度解码（`cacheWidth`），长列表滚动不掉帧；\n- 阅读进度写进本地库，下次从上次那一页继续。\n\n## 一个踩过的坑\n\n`InteractiveViewer` 加了缩放之后，默认 `panEnabled: true` 会把横向拖动全吃掉，翻页手势完全失效。改成只有放大时才允许拖动才正常：\n\n```dart\nInteractiveViewer(\n  panEnabled: _zoomed, // scale > 1.01 时为 true\n  child: Image.file(file, cacheWidth: (w * 2).round()),\n)\n```\n\n## 下载\n\n安装包在下面的项目卡片里，也可以直接去 [GitHub 仓库](https://github.com/bilibilicsg/manku-reader) 拿源码自己构建——源码、文档和 CI 一起开源了，`flutter build apk --dart-define=PURE_READER=true` 就能出包。\n\n> 注意：这是阅读器版，只读本地文件。想看在线内容要用完整版漫库。"
+  },
+  {
     "id": "manku-0-7-4",
     "title": "漫库 0.7.4 发布记录",
     "date": "2026-11-28",
     "summary": "一次以修 bug 为主的更新：双击缩放、条漫拼接、多线路测速和离线进度都顺了一遍。",
-    "tags": ["漫库", "Flutter", "发布"],
+    "tags": [
+      "漫库",
+      "Flutter",
+      "发布"
+    ],
     "body": "## 0.7.4 改了什么\n\n漫库 0.7.4 是一个偏修修补补的版本，没有加很重的功能，但阅读体验顺了不少。\n\n- 翻页模式补上双击缩放，图片放大后不再跑位；\n- 条漫模式的自动拼接更稳，长图之间不再出现一条白缝；\n- 多线路测速重写，进详情页时并行测速，优先选延迟最低的线路；\n- 离线缓存的进度提示改成真实进度，不再转圈卡住。\n\n## 一个实现细节\n\n图片加载统一走 `repository.fetchImage`，因为图床会校验 UA，直接 `Image.network` 会拿到 403。核心逻辑大概是这样：\n\n```dart\nfinal bytes = await repository.fetchImage(url);\nreturn Image.memory(bytes, fit: BoxFit.fitWidth);\n```\n\n## 还没做完的\n\n> 阅读记录目前只存在本地，换设备就丢了。下一版想接一个轻量的同步服务，但还在纠结要不要自己写后端。\n\n0.7.5 先把 WebDAV 备份做出来吧。"
   },
   {
@@ -12,7 +29,11 @@
     "title": "这个静态博客是怎么搭的",
     "date": "2026-12-01",
     "summary": "零构建、三份 JSON、hash 路由，加上 GitHub Pages，就是一个能自己发文章的博客。",
-    "tags": ["前端", "GitHub Pages", "折腾"],
+    "tags": [
+      "前端",
+      "GitHub Pages",
+      "折腾"
+    ],
     "body": "## 为什么又折腾一个博客\n\n之前内容散在 GitHub、公众号和备忘录里，想找个地方把项目、音乐和杂谈放在一起。要求很简单：纯静态、不花钱、打开快，最好还能在网页里直接发文章。\n\n## 结构\n\n整站没有构建步骤，`index.html` 加几份 JSON 就是全部数据：\n\n- `css/` 负责外观，`js/` 只做数据和交互；\n- `content/` 三份 JSON 是唯一内容源；\n- `assets/` 放头像、背景和音频。\n\n```text\nindex.html\ncss/      样式\njs/       store.js + app.js\ncontent/  site / projects / posts\nassets/   头像、背景、音频\n```\n\n页面用 hash 路由切换，数据由 `Store.init()` 并行 fetch 三份 JSON，再用 localStorage 覆盖。这样不联网也能看，改坏了还能一键清除本地修改。\n\n## 部署\n\n推送到 `bilibilicsg/bilibilicsg.github.io` 的 `main` 分支，GitHub Actions 自动发布到 Pages，整个过程不需要服务器。\n\n> 唯一要注意的是仓库 Pages 的 Source 要选 GitHub Actions，不然会等一个永远不来的 gh-pages 分支。"
   },
   {
@@ -20,7 +41,11 @@
     "title": "一个 Flutter 踩坑：图片总是 403",
     "date": "2026-12-04",
     "summary": "图床 WAF 认 UA：Dart 默认的请求头直接吃 1010，改成像浏览器之后世界安静了。",
-    "tags": ["Flutter", "踩坑", "Android"],
+    "tags": [
+      "Flutter",
+      "踩坑",
+      "Android"
+    ],
     "body": "## 问题\n\n漫库的图片一直加载失败，日志里只有一行：\n\n```text\nHTTP 403: error code 1010\n```\n\n换浏览器打开同一个 URL 却正常，说明不是链接失效，而是请求被图床识别并拦截了。\n\n## 原因\n\nFlutter 的 `Image.network` 默认 UA 是 `Dart/3.x (dart:io)`，图床的 WAF 看到这个 UA 直接返回 1010。之前没暴露，是因为那阵子走的另一条线路。\n\n- 浏览器默认 UA 能过 WAF，所以网页打开正常；\n- Dart 的 `dart:io` UA 被当成脚本流量；\n- 图床文档里并没有提这条规则。\n\n## 解决\n\n所有图片请求改成自己发 HTTP，带上浏览器 UA，再交给 `Image.memory`：\n\n```dart\nfinal res = await http.get(uri, headers: {\n  'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36',\n  'Referer': baseUrl,\n});\n```\n\n顺手加了 Referer 和简单的重试，403 基本消失。\n\n> 教训：第三方图床的 UA/Referer 校验不会写在文档里，能做的只有让请求看起来像一个普通浏览器。"
   }
 ]

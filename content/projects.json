@@ -15,6 +15,21 @@
     ]
   },
   {
+    "id": "manku-reader",
+    "title": "漫库阅读器",
+    "tag": "Android · 阅读器",
+    "description": "漫库的纯阅读版：导入并阅读本地漫画（zip / cbz / 整个文件夹），不内置任何源，开源可自建",
+    "url": "https://github.com/bilibilicsg/manku-reader/releases/download/v0.9.0/manku-reader-0.9.0.apk",
+    "repo": "https://github.com/bilibilicsg/manku-reader",
+    "icon": "assets/uploads/project-manku-reader-256.webp",
+    "highlights": [
+      "本地漫画 zip / cbz",
+      "翻页 + 条漫双模式",
+      "开源可自建",
+      "无内置源"
+    ]
+  },
+  {
     "id": "flywing",
     "title": "Flywing 飞翼",
     "tag": "Android",
