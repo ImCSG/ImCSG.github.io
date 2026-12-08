@@ -30,6 +30,21 @@
     ]
   },
   {
+    "id": "origin-atomiclyric",
+    "title": "Origin AtomicLyric",
+    "tag": "Android · 歌词",
+    "description": "OriginOS 原子岛歌词模块（CSGv 下游维护版）：修复切歌残词、卡第一句与岛进程被杀，适配酷狗、网易云、QQ 音乐",
+    "url": "https://github.com/bilibilicsg/Origin-AtomicLyric/releases/download/v1.0.2-CSGv7/OriginAtomicLyric-1.0.2-CSGv7.apk",
+    "repo": "https://github.com/bilibilicsg/Origin-AtomicLyric",
+    "icon": "🎵",
+    "highlights": [
+      "原子岛歌词",
+      "酷狗 / 网易云 / QQ 音乐",
+      "修复岛进程被杀",
+      "LSPosed 模块"
+    ]
+  },
+  {
     "id": "flywing",
     "title": "Flywing 飞翼",
     "tag": "Android",
