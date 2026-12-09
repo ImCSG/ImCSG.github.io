@@ -33,8 +33,8 @@
     "id": "origin-atomiclyric",
     "title": "Origin AtomicLyric",
     "tag": "Android · 歌词",
-    "description": "OriginOS 原子岛歌词模块（CSGv 下游维护版）：修复切歌残词、卡第一句与岛进程被杀，适配酷狗、网易云、QQ 音乐",
-    "url": "https://github.com/ImCSG/Origin-AtomicLyric/releases/download/v1.0.2-CSGv7/OriginAtomicLyric-1.0.2-CSGv7.apk",
+    "description": "OriginOS 原子岛歌词模块（CSGv 下游维护版）：修复切歌残词、卡第一句、歌词闪烁与岛进程被杀，适配酷狗、网易云、QQ 音乐",
+    "url": "https://github.com/ImCSG/Origin-AtomicLyric/releases/download/v1.0.2-CSGv8/OriginAtomicLyric-1.0.2-CSGv8.apk",
     "repo": "https://github.com/ImCSG/Origin-AtomicLyric",
     "icon": "🎵",
     "highlights": [
