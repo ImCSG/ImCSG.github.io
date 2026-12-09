@@ -4,7 +4,7 @@
     "description": "写代码，也写漫画 App。",
     "accent": "#ff3d7f",
     "theme": "light",
-    "github": "https://github.com/bilibilicsg",
+    "github": "https://github.com/ImCSG",
     "footer": "© 2026 厨神根",
     "brand": "厨神根の个人页"
   },
@@ -16,12 +16,12 @@
       {
         "label": "GitHub",
         "icon": "github",
-        "url": "https://github.com/bilibilicsg"
+        "url": "https://github.com/ImCSG"
       },
       {
         "label": "Email",
         "icon": "mail",
-        "url": "mailto:bilibilicsg@users.noreply.github.com"
+        "url": "mailto:ImCSG@users.noreply.github.com"
       }
     ]
   },

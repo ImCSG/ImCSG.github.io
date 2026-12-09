@@ -52,17 +52,17 @@ python3 -m http.server 8000
 
 ## GitHub Pages 部署
 
-仓库：`bilibilicsg/bilibilicsg.github.io`，默认分支 `main`。
+仓库：`ImCSG/ImCSG.github.io`，默认分支 `main`。
 
 1. 把本目录推到仓库根目录。
 2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 3. `.github/workflows/deploy.yml` 会在每次推送到 `main` 时自动发布静态文件。
-4. 发布完成后访问 <https://bilibilicsg.github.io/>。
+4. 发布完成后访问 <https://imcsg.github.io/>。
 
 ## 设置里的 GitHub Token
 
 - 类型：Fine-grained personal access token（不是 classic token），或带 `repo` 权限的 classic token。
-- 仓库访问：只选 `bilibilicsg/bilibilicsg.github.io`。
+- 仓库访问：只选 `ImCSG/ImCSG.github.io`。
 - 权限：**Contents → Read and write**（读取 sha、上传图片、提交 JSON 都需要）。
 - Token 只保存在当前浏览器的 localStorage（键 `cks.gh`），不会写进网页、`content/*.json` 或仓库。
 - 公共电脑用完请在 **设置 → 退出管理** 里清除；站内「清除本地修改」也会清掉它。

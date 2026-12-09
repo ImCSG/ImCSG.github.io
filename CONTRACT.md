@@ -62,7 +62,7 @@
 `content/site.json`:
 ```json
 {
-  "site": {"title":"厨神根","description":"...","accent":"#ff3d7f","theme":"light","github":"https://github.com/bilibilicsg","footer":"© 2026 厨神根"},
+  "site": {"title":"厨神根","description":"...","accent":"#ff3d7f","theme":"light","github":"https://github.com/ImCSG","footer":"© 2026 厨神根"},
   "profile": {"name":"厨神根","avatar":"assets/avatar.png","bio":"...","socials":[{"label":"GitHub","icon":"github","url":"..."}]},
   "background": {"type":"image","image":"assets/bg.svg","imageMobile":"assets/bg-mobile.jpg","gradient":"...","color":"#ece9e4","overlay":0.15,"blur":0},
   "music": {"autoplay":false,"volume":0.6,"netease":{"type":"","id":""},"playlist":[{"title":"..","artist":"..","src":"assets/music/ambient.wav","cover":""}]},

@@ -10,7 +10,7 @@
       "发布",
       "Android"
     ],
-    "body": "## 漫库阅读器是什么\n\n漫库有两个版本，之前一直混在一起。这次把阅读部分单独拆了出来：**漫库阅读器**只做一件事——读你自己下载到手机里的漫画。\n\n它不内置任何漫画源，也不联网抓内容。装上去、导入、看。\n\n## 支持的导入方式\n\n- **zip / cbz**：一个压缩包当一部漫画，包内按文件名排序就是页码；如果包里还有子目录，子目录会被当成不同的章节。\n- **整个文件夹**：选一个文件夹当一部漫画，里面的图片按名字排序。\n- **多层文件夹**：子文件夹 = 章节，适合已经按「第 01 话 / 第 02 话」整理好的库。\n\n## 0.9.0 里做了什么\n\n- 流式读压缩包：`InputFileStream` + `ZipDecoder().decodeBuffer`，几百兆的 cbz 不会一次性读进内存把 App 撑爆；\n- 翻页和条漫两种模式都通用于本地内容；\n- 缩略图按显示宽度解码（`cacheWidth`），长列表滚动不掉帧；\n- 阅读进度写进本地库，下次从上次那一页继续。\n\n## 一个踩过的坑\n\n`InteractiveViewer` 加了缩放之后，默认 `panEnabled: true` 会把横向拖动全吃掉，翻页手势完全失效。改成只有放大时才允许拖动才正常：\n\n```dart\nInteractiveViewer(\n  panEnabled: _zoomed, // scale > 1.01 时为 true\n  child: Image.file(file, cacheWidth: (w * 2).round()),\n)\n```\n\n## 下载\n\n安装包在下面的项目卡片里，也可以直接去 [GitHub 仓库](https://github.com/bilibilicsg/manku-reader) 拿源码自己构建——源码、文档和 CI 一起开源了，`flutter build apk --dart-define=PURE_READER=true` 就能出包。\n\n> 注意：这是阅读器版，只读本地文件。想看在线内容要用完整版漫库。"
+    "body": "## 漫库阅读器是什么\n\n漫库有两个版本，之前一直混在一起。这次把阅读部分单独拆了出来：**漫库阅读器**只做一件事——读你自己下载到手机里的漫画。\n\n它不内置任何漫画源，也不联网抓内容。装上去、导入、看。\n\n## 支持的导入方式\n\n- **zip / cbz**：一个压缩包当一部漫画，包内按文件名排序就是页码；如果包里还有子目录，子目录会被当成不同的章节。\n- **整个文件夹**：选一个文件夹当一部漫画，里面的图片按名字排序。\n- **多层文件夹**：子文件夹 = 章节，适合已经按「第 01 话 / 第 02 话」整理好的库。\n\n## 0.9.0 里做了什么\n\n- 流式读压缩包：`InputFileStream` + `ZipDecoder().decodeBuffer`，几百兆的 cbz 不会一次性读进内存把 App 撑爆；\n- 翻页和条漫两种模式都通用于本地内容；\n- 缩略图按显示宽度解码（`cacheWidth`），长列表滚动不掉帧；\n- 阅读进度写进本地库，下次从上次那一页继续。\n\n## 一个踩过的坑\n\n`InteractiveViewer` 加了缩放之后，默认 `panEnabled: true` 会把横向拖动全吃掉，翻页手势完全失效。改成只有放大时才允许拖动才正常：\n\n```dart\nInteractiveViewer(\n  panEnabled: _zoomed, // scale > 1.01 时为 true\n  child: Image.file(file, cacheWidth: (w * 2).round()),\n)\n```\n\n## 下载\n\n安装包在下面的项目卡片里，也可以直接去 [GitHub 仓库](https://github.com/ImCSG/manku-reader) 拿源码自己构建——源码、文档和 CI 一起开源了，`flutter build apk --dart-define=PURE_READER=true` 就能出包。\n\n> 注意：这是阅读器版，只读本地文件。想看在线内容要用完整版漫库。"
   },
   {
     "id": "manku-0-7-4",
@@ -34,7 +34,7 @@
       "GitHub Pages",
       "折腾"
     ],
-    "body": "## 为什么又折腾一个博客\n\n之前内容散在 GitHub、公众号和备忘录里，想找个地方把项目、音乐和杂谈放在一起。要求很简单：纯静态、不花钱、打开快，最好还能在网页里直接发文章。\n\n## 结构\n\n整站没有构建步骤，`index.html` 加几份 JSON 就是全部数据：\n\n- `css/` 负责外观，`js/` 只做数据和交互；\n- `content/` 三份 JSON 是唯一内容源；\n- `assets/` 放头像、背景和音频。\n\n```text\nindex.html\ncss/      样式\njs/       store.js + app.js\ncontent/  site / projects / posts\nassets/   头像、背景、音频\n```\n\n页面用 hash 路由切换，数据由 `Store.init()` 并行 fetch 三份 JSON，再用 localStorage 覆盖。这样不联网也能看，改坏了还能一键清除本地修改。\n\n## 部署\n\n推送到 `bilibilicsg/bilibilicsg.github.io` 的 `main` 分支，GitHub Actions 自动发布到 Pages，整个过程不需要服务器。\n\n> 唯一要注意的是仓库 Pages 的 Source 要选 GitHub Actions，不然会等一个永远不来的 gh-pages 分支。"
+    "body": "## 为什么又折腾一个博客\n\n之前内容散在 GitHub、公众号和备忘录里，想找个地方把项目、音乐和杂谈放在一起。要求很简单：纯静态、不花钱、打开快，最好还能在网页里直接发文章。\n\n## 结构\n\n整站没有构建步骤，`index.html` 加几份 JSON 就是全部数据：\n\n- `css/` 负责外观，`js/` 只做数据和交互；\n- `content/` 三份 JSON 是唯一内容源；\n- `assets/` 放头像、背景和音频。\n\n```text\nindex.html\ncss/      样式\njs/       store.js + app.js\ncontent/  site / projects / posts\nassets/   头像、背景、音频\n```\n\n页面用 hash 路由切换，数据由 `Store.init()` 并行 fetch 三份 JSON，再用 localStorage 覆盖。这样不联网也能看，改坏了还能一键清除本地修改。\n\n## 部署\n\n推送到 `ImCSG/ImCSG.github.io` 的 `main` 分支，GitHub Actions 自动发布到 Pages，整个过程不需要服务器。\n\n> 唯一要注意的是仓库 Pages 的 Source 要选 GitHub Actions，不然会等一个永远不来的 gh-pages 分支。"
   },
   {
     "id": "flutter-image-403",

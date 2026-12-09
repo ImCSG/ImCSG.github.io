@@ -35,7 +35,7 @@
       description: '写代码，也写漫画 App。',
       accent: '#ff3d7f',
       theme: 'light',
-      github: 'https://github.com/bilibilicsg',
+      github: 'https://github.com/ImCSG',
       footer: '© 2026 厨神根'
     },
     profile: {
@@ -43,7 +43,7 @@
       avatar: 'assets/avatar.png',
       bio: '写代码，也写漫画 App。',
       socials: [
-        { label: 'GitHub', icon: 'github', url: 'https://github.com/bilibilicsg' },
+        { label: 'GitHub', icon: 'github', url: 'https://github.com/ImCSG' },
         { label: 'Email', icon: 'mail', url: 'mailto:hi@example.com' }
       ]
     },
@@ -78,8 +78,8 @@
       title: '漫库',
       tag: 'App',
       description: '清爽的 Flutter 漫画阅读器，支持翻页 / 条漫双模式。',
-      url: 'https://github.com/bilibilicsg/manku',
-      repo: 'https://github.com/bilibilicsg/manku',
+      url: 'https://github.com/ImCSG/manku',
+      repo: 'https://github.com/ImCSG/manku',
       icon: '📚',
       highlights: ['翻页 / 条漫双模式', '离线缓存', '自动签到']
     },
@@ -88,8 +88,8 @@
       title: '飞翼',
       tag: 'App',
       description: '一个轻巧的下载与资源管理工具。',
-      url: 'https://github.com/bilibilicsg/flywing',
-      repo: 'https://github.com/bilibilicsg/flywing',
+      url: 'https://github.com/ImCSG/flywing',
+      repo: 'https://github.com/ImCSG/flywing',
       icon: '🪽',
       highlights: ['多线程下载', '简洁界面']
     },
@@ -98,8 +98,8 @@
       title: '博客',
       tag: '网站',
       description: '基于纯静态 HTML/CSS/JS 的个人小站，就是你现在看到的这个。',
-      url: 'https://bilibilicsg.github.io',
-      repo: 'https://github.com/bilibilicsg/bilibilicsg.github.io',
+      url: 'https://imcsg.github.io',
+      repo: 'https://github.com/ImCSG/ImCSG.github.io',
       icon: '🏠',
       highlights: ['零构建依赖', 'GitHub Pages']
     },
@@ -108,8 +108,8 @@
       title: 'ImgBed',
       tag: '工具',
       description: '给 Markdown 用的图床小工具，拖拽上传即可拿链接。',
-      url: 'https://github.com/bilibilicsg/imgbed',
-      repo: 'https://github.com/bilibilicsg/imgbed',
+      url: 'https://github.com/ImCSG/imgbed',
+      repo: 'https://github.com/ImCSG/imgbed',
       icon: '🖼️',
       highlights: ['拖拽上传', '直链生成']
     },
@@ -148,8 +148,8 @@
       title: 'PicBed',
       tag: '工具',
       description: '极简图床，专注把图片变成可用的外链。',
-      url: 'https://github.com/bilibilicsg/picbed',
-      repo: 'https://github.com/bilibilicsg/picbed',
+      url: 'https://github.com/ImCSG/picbed',
+      repo: 'https://github.com/ImCSG/picbed',
       icon: '🧰',
       highlights: ['GitHub 存储', 'CDN 加速']
     }
@@ -388,9 +388,11 @@
         ? normalizeList(results[2])
         : (Array.isArray(storedPosts) ? normalizeList(storedPosts) : clone(DEFAULT_POSTS));
       Store.gh = isPlainObject(readJSON(LS.gh)) ? readJSON(LS.gh) : {};
-      // 站点已从 /homepage/ 迁到根地址：自动把旧仓库名迁到 bilibilicsg.github.io
-      if (String(Store.gh.owner || '') === 'bilibilicsg' && String(Store.gh.repo || '') === 'homepage') {
-        Store.gh.repo = 'bilibilicsg.github.io';
+      // 站点已从 /homepage/ 迁到根地址：自动把旧仓库名迁到 ImCSG.github.io
+      const ghOwner = String(Store.gh.owner || '');
+      if ((ghOwner === 'ImCSG' || ghOwner === 'bilibilicsg') && String(Store.gh.repo || '') === 'homepage') {
+        Store.gh.owner = 'ImCSG';
+        Store.gh.repo = 'ImCSG.github.io';
         writeJSON(LS.gh, Store.gh);
       }
 

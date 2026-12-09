@@ -642,7 +642,7 @@
       els.footerText.textContent = site.footer || ('© ' + new Date().getFullYear() + ' ' + name);
     }
     if (els.githubMore) {
-      els.githubMore.href = normalizeUrl(site.github) || 'https://github.com/bilibilicsg';
+      els.githubMore.href = normalizeUrl(site.github) || 'https://github.com/ImCSG';
     }
     document.title = site.title || (name + '的小站');
   }
@@ -1820,8 +1820,8 @@
     var gh = Store.getGitHub();
     Store.setGitHub({
       token: token,
-      owner: gh.owner || 'bilibilicsg',
-      repo: gh.repo || 'bilibilicsg.github.io',
+      owner: gh.owner || 'ImCSG',
+      repo: gh.repo || 'ImCSG.github.io',
       branch: gh.branch || 'main'
     });
     if (els.loginStatus) {

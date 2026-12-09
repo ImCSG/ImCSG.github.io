@@ -4,8 +4,8 @@
     "title": "漫库",
     "tag": "Flutter · 漫画",
     "description": "Flutter 写的漫画阅读器，目前仅内置一条源",
-    "url": "https://github.com/bilibilicsg/manku",
-    "repo": "https://github.com/bilibilicsg/manku",
+    "url": "https://github.com/ImCSG/manku",
+    "repo": "https://github.com/ImCSG/manku",
     "icon": "assets/uploads/project-manku-256.webp",
     "highlights": [
       "翻页 / 条漫双模式",
@@ -19,8 +19,8 @@
     "title": "漫库阅读器",
     "tag": "Android · 阅读器",
     "description": "漫库的纯阅读版：导入并阅读本地漫画（zip / cbz / 整个文件夹），不内置任何源，开源可自建",
-    "url": "https://github.com/bilibilicsg/manku-reader/releases/download/v0.9.0/manku-reader-0.9.0.apk",
-    "repo": "https://github.com/bilibilicsg/manku-reader",
+    "url": "https://github.com/ImCSG/manku-reader/releases/download/v0.9.0/manku-reader-0.9.0.apk",
+    "repo": "https://github.com/ImCSG/manku-reader",
     "icon": "assets/uploads/project-manku-reader-256.webp",
     "highlights": [
       "本地漫画 zip / cbz",
@@ -34,8 +34,8 @@
     "title": "Origin AtomicLyric",
     "tag": "Android · 歌词",
     "description": "OriginOS 原子岛歌词模块（CSGv 下游维护版）：修复切歌残词、卡第一句与岛进程被杀，适配酷狗、网易云、QQ 音乐",
-    "url": "https://github.com/bilibilicsg/Origin-AtomicLyric/releases/download/v1.0.2-CSGv7/OriginAtomicLyric-1.0.2-CSGv7.apk",
-    "repo": "https://github.com/bilibilicsg/Origin-AtomicLyric",
+    "url": "https://github.com/ImCSG/Origin-AtomicLyric/releases/download/v1.0.2-CSGv7/OriginAtomicLyric-1.0.2-CSGv7.apk",
+    "repo": "https://github.com/ImCSG/Origin-AtomicLyric",
     "icon": "🎵",
     "highlights": [
       "原子岛歌词",
@@ -49,8 +49,8 @@
     "title": "Flywing 飞翼",
     "tag": "Android",
     "description": "广东天翼校园网的第三方 Android 客户端",
-    "url": "https://github.com/bilibilicsg/Flywing",
-    "repo": "https://github.com/bilibilicsg/Flywing",
+    "url": "https://github.com/ImCSG/Flywing",
+    "repo": "https://github.com/ImCSG/Flywing",
     "icon": "assets/uploads/project-1796459553199.webp",
     "highlights": [
       "校园网工具",
