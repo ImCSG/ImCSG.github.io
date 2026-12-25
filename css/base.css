@@ -19,13 +19,19 @@
   --text-muted: #857d77;
   --text-faint: #a9a19b;
 
-  /* 玻璃 */
-  --glass: rgba(255, 255, 255, 0.6);
-  --glass-strong: rgba(255, 255, 255, 0.82);
-  --glass-soft: rgba(255, 255, 255, 0.42);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
-  --blur: 18px;
+  /* 玻璃（毛玻璃材质） */
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-soft: rgba(255, 255, 255, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.06) 48%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  --blur: 24px;
 
   /* 描边 / 阴影 */
   --line: rgba(74, 62, 55, 0.1);
@@ -64,11 +70,17 @@ html[data-theme="dark"] {
   --text-muted: #a49b9d;
   --text-faint: #7d7478;
 
-  --glass: rgba(38, 33, 38, 0.58);
-  --glass-strong: rgba(44, 38, 44, 0.84);
-  --glass-soft: rgba(52, 45, 51, 0.34);
-  --glass-border: rgba(255, 255, 255, 0.13);
-  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass: rgba(36, 30, 42, 0.52);
+  --glass-strong: rgba(40, 34, 48, 0.72);
+  --glass-soft: rgba(48, 40, 58, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.2);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
 
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.16);
@@ -285,17 +297,53 @@ html[data-theme="dark"] .bg-image {
   transition: opacity 0.4s ease;
 }
 
-/* 背景之上补一层极淡的暖色光晕，避免纯图时文字对比不足 */
+/* 背景之上铺一层流动的极光色晕，给毛玻璃提供可模糊的色彩层次 */
 #bg::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    120% 90% at 15% 0%,
-    color-mix(in srgb, var(--bg-2) 55%, transparent) 0%,
-    transparent 60%
-  );
+  inset: -12%;
+  background:
+    radial-gradient(34% 38% at 14% 16%, color-mix(in srgb, var(--accent) 48%, transparent) 0%, transparent 68%),
+    radial-gradient(32% 36% at 86% 10%, rgba(128, 108, 255, 0.4) 0%, transparent 68%),
+    radial-gradient(36% 40% at 80% 88%, rgba(80, 190, 255, 0.38) 0%, transparent 70%),
+    radial-gradient(30% 34% at 18% 90%, rgba(255, 178, 120, 0.4) 0%, transparent 70%),
+    radial-gradient(70% 55% at 50% 42%, rgba(255, 255, 255, 0.3) 0%, transparent 72%);
   pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(1.02);
+  animation: auroraDrift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.03);
+  }
+}
+
+/* 用了自定义背景图时把极光压淡，保留照片本身 */
+#bg[data-bg-type="image"]::after {
+  opacity: 0.42;
+}
+
+html[data-theme="dark"] #bg::after {
+  background:
+    radial-gradient(34% 38% at 14% 16%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 68%),
+    radial-gradient(32% 36% at 86% 10%, rgba(104, 84, 230, 0.34) 0%, transparent 68%),
+    radial-gradient(36% 40% at 80% 88%, rgba(60, 150, 230, 0.3) 0%, transparent 70%),
+    radial-gradient(30% 34% at 18% 90%, rgba(230, 140, 80, 0.26) 0%, transparent 70%),
+    radial-gradient(70% 55% at 50% 42%, rgba(255, 255, 255, 0.04) 0%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bg::after {
+    animation: none;
+  }
 }
 
 /* ---------------- 通用按钮基类 ---------------- */

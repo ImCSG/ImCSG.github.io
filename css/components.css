@@ -1825,3 +1825,90 @@ body.owner #adminBtn {
 .project-icon-preview[hidden] {
   display: none;
 }
+
+
+/* ============================================================
+   毛玻璃主题增强（2026-12-25）
+   统一半透明材质、斜向流光高光与更强的背景模糊
+   ============================================================ */
+
+.glass,
+.topbar-inner,
+.project-card,
+.talk-item,
+.article-view,
+.search-box,
+.side-music,
+.music-panel,
+.lyrics-box,
+.site-footer,
+.mini-player,
+.modal-card,
+.toast {
+  background-image: var(--glass-sheen);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+}
+
+/* 顶栏与浮层再亮一点，像一块悬在背景上的玻璃 */
+.topbar-inner {
+  background-color: color-mix(in srgb, var(--glass-strong) 72%, transparent);
+}
+
+.main-nav a.active,
+.main-nav a[aria-current="page"] {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--glass-strong) 88%, #fff),
+    var(--glass-soft)
+  );
+}
+
+/* 搜索框 / 输入类控件 */
+.search-box {
+  background-color: color-mix(in srgb, var(--glass) 86%, transparent);
+}
+
+/* 弹窗遮罩加深模糊，底层同样变成磨砂 */
+.modal {
+  background: rgba(28, 22, 25, 0.34);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+}
+
+.modal-card {
+  background-color: color-mix(in srgb, var(--glass-strong) 90%, transparent);
+}
+
+/* 头像保留一点通透边缘 */
+.avatar-ring img {
+  border-color: rgba(255, 255, 255, 0.82);
+}
+
+/* 项目卡 / 杂谈卡悬浮时让高光更明显 */
+.project-card:hover,
+.talk-item:hover {
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--glass-border));
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* 深色主题下阴影更深，避免玻璃发灰 */
+html[data-theme="dark"] .glass,
+html[data-theme="dark"] .topbar-inner,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .talk-item,
+html[data-theme="dark"] .article-view,
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .side-music,
+html[data-theme="dark"] .music-panel,
+html[data-theme="dark"] .lyrics-box,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .mini-player,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .toast {
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
+}

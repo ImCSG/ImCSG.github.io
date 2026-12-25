@@ -324,6 +324,7 @@
     var gradientEl = bg.querySelector('.bg-gradient');
     var type = conf.type || 'image';
     var overlay = typeof conf.overlay === 'number' ? conf.overlay : 0.15;
+    bg.dataset.bgType = type;
 
     if (imageEl) {
       // 手机竖屏优先用手机版背景；没设手机版就沿用桌面版
