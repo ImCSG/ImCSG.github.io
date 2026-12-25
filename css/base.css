@@ -20,16 +20,16 @@
   --text-faint: #a9a19b;
 
   /* 玻璃（毛玻璃材质） */
-  --glass: rgba(255, 255, 255, 0.5);
-  --glass-strong: rgba(255, 255, 255, 0.72);
-  --glass-soft: rgba(255, 255, 255, 0.3);
-  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass: rgba(255, 255, 255, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.68);
+  --glass-soft: rgba(255, 255, 255, 0.26);
+  --glass-border: rgba(255, 255, 255, 0.68);
   --glass-highlight: rgba(255, 255, 255, 0.95);
   --glass-sheen: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.06) 48%,
-    rgba(255, 255, 255, 0.28) 100%
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.22) 100%
   );
   --blur: 24px;
 
@@ -303,11 +303,11 @@ html[data-theme="dark"] .bg-image {
   position: absolute;
   inset: -12%;
   background:
-    radial-gradient(34% 38% at 14% 16%, color-mix(in srgb, var(--accent) 48%, transparent) 0%, transparent 68%),
-    radial-gradient(32% 36% at 86% 10%, rgba(128, 108, 255, 0.4) 0%, transparent 68%),
-    radial-gradient(36% 40% at 80% 88%, rgba(80, 190, 255, 0.38) 0%, transparent 70%),
-    radial-gradient(30% 34% at 18% 90%, rgba(255, 178, 120, 0.4) 0%, transparent 70%),
-    radial-gradient(70% 55% at 50% 42%, rgba(255, 255, 255, 0.3) 0%, transparent 72%);
+    radial-gradient(34% 38% at 14% 16%, color-mix(in srgb, var(--accent) 62%, transparent) 0%, transparent 68%),
+    radial-gradient(32% 36% at 86% 10%, rgba(128, 108, 255, 0.54) 0%, transparent 68%),
+    radial-gradient(36% 40% at 80% 88%, rgba(80, 190, 255, 0.52) 0%, transparent 70%),
+    radial-gradient(30% 34% at 18% 90%, rgba(255, 178, 120, 0.54) 0%, transparent 70%),
+    radial-gradient(64% 50% at 50% 42%, rgba(255, 255, 255, 0.2) 0%, transparent 72%);
   pointer-events: none;
   transform: translate3d(0, 0, 0) scale(1.02);
   animation: auroraDrift 26s ease-in-out infinite alternate;
