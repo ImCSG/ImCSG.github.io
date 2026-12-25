@@ -45,6 +45,21 @@
     ]
   },
   {
+    "id": "biliroamingultra",
+    "title": "BiliRoamingUltra",
+    "tag": "Android · LSPosed",
+    "description": "基于 BiliRoaming 1.7.0 原版源码适配哔哩哔哩 9.24.0 / 哔哩哔哩 HD 2.5.1 的哔哩漫游模块（第三方衍生版）",
+    "url": "https://github.com/ImCSG/BiliRoamingUltra/releases/download/vUltra1.0.6/BiliRoamingUltra_Ultra1.0.6.apk",
+    "repo": "https://github.com/ImCSG/BiliRoamingUltra",
+    "icon": "assets/uploads/project-biliroamingultra-256.webp",
+    "highlights": [
+      "解除番剧区域限制",
+      "广告过滤",
+      "功能检测",
+      "自动检查更新"
+    ]
+  },
+  {
     "id": "flywing",
     "title": "Flywing 飞翼",
     "tag": "Android",
